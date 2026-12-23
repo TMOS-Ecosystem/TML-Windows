@@ -1,0 +1,54 @@
+{
+  "name": "tml-desktop",
+  "productName": "TML",
+  "version": "1.0.0",
+  "description": "TML - Time Mini Launcher (Windows desktop app)",
+  "author": "Time And Time Studio",
+  "type": "module",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.tmos.tml",
+    "productName": "TML",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".",
+        "to": "TML-Windows",
+        "filter": [
+          "src/**/*",
+          "web/**/*",
+          "APP_VERSION",
+          "TML.ico"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "TML.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "TML"
+    }
+  }
+}
